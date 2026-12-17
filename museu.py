@@ -1,4 +1,3 @@
-
 class Museu:
     def __init__(self, ano, titulo, descricao):
         self.ano = ano #Ano referente a memória.
@@ -67,9 +66,8 @@ class ListaEncadeada:
                 return True
             else:
                 aux=aux.next
-        #Remove no final
-        aux=None
-        return True
+        #Se não encontrou em nenhum nó, retorna False
+        return False
 
     def BuscarPorTitulo(self,titulo):
         #Busca no início
@@ -185,7 +183,11 @@ while True:
         #Protege a conversão do título contra erro de valor inválido.
         try:
             titulo = input("Título que deseja remover: ")
-            museu.RemoverPorTitulo(titulo) #Solicita a remoção da memória de acordo com o título informado
+            removida = museu.RemoverPorTitulo(titulo) #Solicita a remoção da memória de acordo com o título informado
+            if removida:
+                print("Memória removida com sucesso!")
+            else:
+                print("Memória não encontrada.")
 
         #Trata o erro caso o título digitado não possa ser convertido para string.
         except ValueError:
